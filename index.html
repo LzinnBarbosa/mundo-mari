@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Para Marília — Cinema, Flores & K-Pop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky-top: #ffd6e0;
+      --bg-sky-mid: #ffefca;
+      --bg-sky-bot: #ffc2d1;
+      --rose-deep: #c9184a;
+      --rose-mid: #ff4d6d;
+      --rose-soft: #ff8fa3;
+      --copper: #c8551f;
+      --copper-light: #e76f51;
+      --cream: #fff9f5;
+      --card-bg: rgba(255, 250, 247, 0.88);
+      --text-main: #3d1624;
+      --text-muted: #7a3e52;
+      --kpop-purple: #9d4edd;
+      --kpop-pink: #ff0a78;
+      --shadow-soft: 0 14px 32px rgba(164, 19, 60, 0.16);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 52%, var(--bg-sky-bot) 100%);
+      background-attachment: fixed;
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    button, select, label, input {
+      touch-action: manipulation;
+    }
+
+    /* ================= FUNDO 2D VIVO & RESPONSIVO ================= */
+    #scene-2d {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .sun-glow {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(340px, 75vw);
+      height: min(340px, 75vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,235,0.95) 0%, rgba(255,214,165,0.5) 45%, rgba(255,175,204,0) 72%);
+      animation: pulseSun 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseSun {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.08); }
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      filter: blur(1px);
+      animation: driftCloud linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud.c1 { width: 130px; height: 38px; top: 8%; left: -160px; animation-duration: 46s; }
+    .cloud.c1::before { width: 60px; height: 60px; top: -28px; left: 18px; }
+    .cloud.c1::after { width: 46px; height: 46px; top: -18px; left: 65px; }
+
+    .cloud.c2 { width: 165px; height: 46px; top: 16%; left: -220px; animation-duration: 62s; animation-delay: -18s; }
+    .cloud.c2::before { width: 74px; height: 74px; top: -34px; left: 26px; }
+    .cloud.c2::after { width: 55px; height: 55px; top: -22px; left: 88px; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 360px)); }
+    }
+
+    .hills-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50vh;
+      min-height: 260px;
+    }
+
+    /* Menina Ruiva no Balanço */
+    .swing-wrapper {
+      position: fixed;
+      right: 1.5%;
+      top: -6px;
+      width: 210px;
+      height: 340px;
+      z-index: 3;
+      pointer-events: auto;
+      cursor: pointer;
+      transform-origin: 50% 0%;
+      animation: swingGentle 4.2s ease-in-out infinite;
+      transition: filter 0.3s ease;
+    }
+    .swing-wrapper:hover {
+      filter: drop-shadow(0 10px 22px rgba(201, 24, 74, 0.35));
+    }
+    .swing-wrapper.boost {
+      animation: swingBoost 1.6s cubic-bezier(0.36, 0, 0.64, 1);
+    }
+
+    @keyframes swingGentle {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    @keyframes swingBoost {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(19deg); }
+      55% { transform: rotate(-16deg); }
+      80% { transform: rotate(10deg); }
+      100% { transform: rotate(-6deg); }
+    }
+
+    .swing-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--rose-deep);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border: 1px solid var(--rose-soft);
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ================= OVERLAY DE TRANSIÇÃO ENTRE ABAS ================= */
+    #tab-transition-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255, 77, 109, 0.32), rgba(255, 214, 224, 0.78));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: opacity 0.28s ease;
+    }
+    #tab-transition-curtain.active {
+      opacity: 1;
+    }
+    .curtain-heart {
+      font-size: clamp(3.2rem, 12vw, 4.5rem);
+      animation: popHeart 0.5s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    }
+    @keyframes popHeart {
+      0% { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+      60% { transform: scale(1.22) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* ================= CONTAINER PRINCIPAL ================= */
+    .app-container {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px calc(92px + var(--safe-bottom));
+    }
+
+    /* Barra Superior Responsiva */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 143, 163, 0.55);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--copper), var(--rose-mid));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(200, 85, 31, 0.35);
+      overflow: hidden;
+    }
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.32rem, 4.2vw, 1.7rem);
+      color: var(--rose-deep);
+      line-height: 1.08;
+    }
+    .brand-title span {
+      display: block;
+      font-size: clamp(0.72rem, 2.5vw, 0.8rem);
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* ================= PLAYER DE MÚSICA INTEGRADO (TOCA DIRETO NA PÁGINA) ================= */
+    .music-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+      border: 1.5px solid #ffb3c1;
+      padding: 10px 14px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(255, 77, 109, 0.16);
+      flex: 1 1 340px;
+      max-width: 440px;
+    }
+
+    .music-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .music-song-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .btn-play-main {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--rose-mid), var(--rose-deep));
+      color: white;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(201, 24, 74, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .btn-play-main:active {
+      transform: scale(0.92);
+    }
+
+    .music-text-stack {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .music-song-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--rose-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-sub-status {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .music-controls-mini {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--rose-deep);
+      border: 1px solid #ff8fa3;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-mini-pill:hover {
+      background: var(--rose-mid);
+      color: #fff;
+    }
+
+    .yt-link-drawer {
+      display: none;
+      gap: 6px;
+      width: 100%;
+    }
+    .yt-link-drawer.open {
+      display: flex;
+    }
+    .yt-link-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid #ff8fa3;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      outline: none;
+      background: #fff;
+      color: var(--text-main);
+    }
+    .yt-link-apply {
+      border: none;
+      background: var(--rose-deep);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Área do Vídeo YouTube com altura compatível para tocar sem redirecionar */
+    .yt-player-collapse {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #14060d;
+      position: relative;
+      height: 185px;
+      transition: height 0.3s ease;
+    }
+    .yt-player-collapse.hidden-video {
+      height: 0;
+    }
+    #yt-player-box, #yt-player-box iframe {
+      width: 100%;
+      height: 185px;
+      border: none;
+      display: block;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--rose-mid);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .music-pill.playing .eq-bars span {
+      animation: eqDance 0.55s ease-in-out infinite alternate;
+    }
+    .music-pill.playing .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .music-pill.playing .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+    .music-pill.playing .eq-bars span:nth-child(4) { animation-delay: 0.1s; }
+
+    @keyframes eqDance {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* Navegação por Abas */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid rgba(255, 143, 163, 0.65);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main);
+      padding: 11px 10px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: clamp(0.78rem, 2.6vw, 0.9rem);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      min-height: 44px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 16px rgba(164, 19, 60, 0.08);
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose-mid);
+      background: #fff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--rose-mid), var(--rose-deep));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3);
+    }
+
+    /* Painéis de Conteúdo */
+    .tab-panel {
+      display: none;
+      animation: panelEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelEnter {
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Cards & Glassmorphism */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: clamp(16px, 4vw, 28px);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--rose-deep);
+      line-height: 1.12;
+    }
+
+    .btn-action {
+      border: none;
+      background: linear-gradient(135deg, var(--rose-mid), var(--copper-light));
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(201, 24, 74, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-action:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= ABA 1: MARÍLIA & GALERIA INTERATIVA ================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .love-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffe5ec;
+      color: var(--rose-deep);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 6vw, 3rem);
+      line-height: 1.08;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .hero-title em {
+      color: var(--copper);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.9rem, 3.2vw, 0.98rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Carta de Amor Interativa */
+    .love-envelope {
+      background: linear-gradient(135deg, #fff0f3, #fff);
+      border: 2px dashed var(--rose-soft);
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 16px;
+    }
+    .envelope-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--rose-deep);
+    }
+    .envelope-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease, margin-top 0.3s ease;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.25rem, 4.5vw, 1.45rem);
+      color: #590d22;
+      line-height: 1.35;
+    }
+    .love-envelope.open .envelope-body {
+      max-height: 260px;
+      margin-top: 10px;
+    }
+
+    /* Polaroids Interativas da Marília */
+    .polaroid-stage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(89, 13, 34, 0.14);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      text-align: center;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.5deg) translateY(-4px); }
+    .polaroid:nth-child(3) { transform: rotate(-1.5deg); }
+
+    .polaroid:hover, .polaroid:active {
+      transform: rotate(0deg) scale(1.04);
+      z-index: 4;
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe5ec, #ffccd5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1rem, 3.4vw, 1.2rem);
+      color: var(--rose-deep);
+      margin-top: 6px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .sticker-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 1.25rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+      animation: bounceSticker 2s infinite;
+    }
+    @keyframes bounceSticker {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18) rotate(8deg); }
+    }
+
+    /* ================= ABA 2: LOCADORA ANOS 80 & 90 ================= */
+    .vhs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .vhs-card {
+      background: linear-gradient(160deg, #2b192e, #4a1c40);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(255, 183, 3, 0.45);
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .vhs-card:active {
+      transform: scale(0.98);
+    }
+    .vhs-stripe {
+      height: 7px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ff0a78, #ff7b00, #ffd000, #00f5d4);
+      margin-bottom: 10px;
+    }
+    .vhs-year {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffd000;
+      text-transform: uppercase;
+    }
+    .vhs-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      margin: 4px 0 8px;
+    }
+    .vhs-card p {
+      font-size: 0.84rem;
+      color: #f8d7e3;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .vhs-ending {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: #ffccd5;
+    }
+
+    /* ================= ABA 3: SALA DE PROJEÇÃO & CORTES ================= */
+    .cinema-screen {
+      background: #140812;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #ffb3c1;
+      box-shadow: 0 16px 40px rgba(43, 10, 28, 0.3);
+      position: relative;
+    }
+    .cinema-hud {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #0b040a;
+      color: #ff8fa3;
+      font-family: monospace;
+      font-size: 0.72rem;
+    }
+    .cinema-viewport {
+      min-height: 270px;
+      padding: 20px 14px 76px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+    .cinema-subtitle {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.82);
+      color: #ffe66d;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: clamp(0.84rem, 3vw, 1rem);
+      font-weight: 600;
+      text-align: center;
+      width: 92%;
+      border: 1px solid rgba(255, 230, 109, 0.35);
+    }
+    .clapper-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .clapper-flash.bang {
+      opacity: 0.9;
+    }
+
+    .scene-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .scene-pill {
+      background: #fff;
+      border: 1.5px solid #ffb3c1;
+      border-radius: 14px;
+      padding: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .scene-pill.active, .scene-pill:hover {
+      background: linear-gradient(135deg, #ffe5ec, #ffd6e0);
+      border-color: var(--rose-deep);
+    }
+
+    /* ================= ABA 4: UNIVERSO K-POP APAIXONADO ================= */
+    .kpop-stage {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .lightstick-box {
+      background: radial-gradient(circle at center, #3c096c 0%, #10002b 100%);
+      border-radius: 22px;
+      padding: 22px 16px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(60, 9, 108, 0.3);
+    }
+
+    .lightstick-orb {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 10%, #ff0a78 65%, #9d4edd 100%);
+      box-shadow: 0 0 32px #ff0a78, 0 0 64px #9d4edd;
+      display: grid;
+      place-items: center;
+      font-size: 2.4rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      animation: floatOrb 3s ease-in-out infinite;
+    }
+    .lightstick-orb:active {
+      transform: scale(0.9);
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .photocard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .k-photocard {
+      background: linear-gradient(135deg, #fff0f8, #f3e5ff);
+      border: 2px solid #e0aaff;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .k-photocard:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= BARRA DE INTERATIVIDADE FLUTUANTE ================= */
+    .floating-dock {
+      position: fixed;
+      bottom: calc(10px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: max-content;
+      max-width: calc(100vw - 20px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #ff8fa3;
+      box-shadow: 0 10px 28px rgba(164, 19, 60, 0.24);
+    }
+
+    .dock-btn {
+      border: none;
+      background: #ffe5ec;
+      color: var(--rose-deep);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: clamp(0.72rem, 2.8vw, 0.82rem);
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .dock-btn:hover, .dock-btn:active {
+      background: var(--rose-mid);
+      color: #fff;
+    }
+
+    /* Modal Interativo */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 10, 28, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-box {
+      background: #fff9fb;
+      border: 2px solid #ff8fa3;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      border: none;
+      background: #ffe5ec;
+      color: var(--rose-deep);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ================= REGRAS ESPECÍFICAS PARA TABLET & CELULAR ================= */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .kpop-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .swing-wrapper {
+        width: 112px;
+        height: 195px;
+        right: 4px;
+        top: auto;
+        bottom: calc(64px + var(--safe-bottom));
+        opacity: 0.94;
+      }
+      .swing-badge {
+        font-size: 0.62rem;
+        padding: 3px 7px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .music-pill {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .nav-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+      .hero-actions .btn-action {
+        width: 100%;
+      }
+
+      .polaroid-stage {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .polaroid {
+        padding: 5px 5px 12px;
+      }
+
+      .photocard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header .btn-action {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .polaroid-stage {
+        grid-template-columns: 1fr;
+        max-width: 240px;
+        margin: 0 auto;
+      }
+      .dock-btn {
+        padding: 7px 9px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FUNDO 2D ROMÂNTICO -->
+  <div id="scene-2d">
+    <div class="sun-glow"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <svg class="hills-svg" viewBox="0 0 1440 500" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff9ebb"/>
+          <stop offset="100%" stop-color="#ff758f"/>
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff758f"/>
+          <stop offset="100%" stop-color="#c9184a"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M0,260 Q360,150 760,250 T1440,210 L1440,500 L0,500 Z" fill="url(#hillBack)" opacity="0.65"/>
+
+      <g transform="translate(180, 175)">
+        <path d="M35,-18 C35,-26 24,-26 24,-18 C24,-26 13,-26 13,-18 C13,-9 24,-2 24,-2 C24,-2 35,-9 35,-18 Z" fill="#fff0f3" opacity="0.9">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 0,-10; 0,0" dur="3s" repeatCount="indefinite"/>
+        </path>
+        <circle cx="14" cy="14" r="9" fill="#6b1d3a"/>
+        <path d="M4,25 Q14,22 24,25 L26,68 L2,68 Z" fill="#6b1d3a"/>
+        <circle cx="38" cy="17" r="11" fill="#c8551f"/>
+        <circle cx="36" cy="17" r="8.5" fill="#7a2042"/>
+        <path d="M27,27 Q36,24 45,27 L49,68 L23,68 Z" fill="#800f2f"/>
+        <path d="M20,38 Q26,44 31,38" stroke="#6b1d3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <g transform="translate(960, 195)">
+        <circle cx="16" cy="14" r="8" fill="#7a2042"/>
+        <path d="M8,24 L24,24 L26,62 L6,62 Z" fill="#7a2042"/>
+        <circle cx="34" cy="16" r="8" fill="#7a2042"/>
+        <path d="M26,25 L42,25 L46,62 L22,62 Z" fill="#9e1946"/>
+        <path d="M18,32 Q25,26 32,32" stroke="#7a2042" stroke-width="3" fill="none"/>
+      </g>
+
+      <path d="M0,310 Q440,220 900,320 T1440,280 L1440,500 L0,500 Z" fill="url(#hillFront)"/>
+
+      <g fill="#fff0f3" opacity="0.9">
+        <circle cx="90" cy="360" r="8"/><circle cx="102" cy="355" r="7"/><circle cx="96" cy="348" r="7"/>
+        <circle cx="340" cy="340" r="9"/><circle cx="354" cy="336" r="8"/><circle cx="347" cy="328" r="8"/>
+        <circle cx="680" cy="355" r="8"/><circle cx="692" cy="350" r="7"/>
+        <circle cx="1140" cy="345" r="9"/><circle cx="1154" cy="340" r="8"/>
+        <circle cx="1310" cy="365" r="8"/><circle cx="1322" cy="360" r="7"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- MENINA RUIVA CACHEADA NO BALANÇO -->
+  <div class="swing-wrapper" id="swing-girl" title="Toque para empurrar o balanço da Marília!">
+    <svg viewBox="0 0 220 360" width="100%" height="100%">
+      <line x1="78" y1="0" x2="78" y2="235" stroke="#8c4a27" stroke-width="4"/>
+      <line x1="142" y1="0" x2="142" y2="235" stroke="#8c4a27" stroke-width="4"/>
+      <circle cx="78" cy="70" r="7" fill="#ff4d6d"/><circle cx="78" cy="70" r="3" fill="#ffd166"/>
+      <circle cx="142" cy="110" r="7" fill="#ff758f"/><circle cx="142" cy="110" r="3" fill="#ffd166"/>
+      <circle cx="78" cy="155" r="7" fill="#ff8fa3"/><circle cx="78" cy="155" r="3" fill="#ffd166"/>
+
+      <g fill="#b84315">
+        <circle cx="88" cy="138" r="18"/><circle cx="132" cy="138" r="18"/>
+        <circle cx="82" cy="158" r="19"/><circle cx="138" cy="158" r="19"/>
+        <circle cx="85" cy="178" r="17"/><circle cx="135" cy="178" r="17"/>
+        <circle cx="110" cy="126" r="22"/>
+      </g>
+
+      <path d="M88,182 Q110,175 132,182 L146,242 L74,242 Z" fill="#fff0f3"/>
+      <path d="M88,182 Q110,192 132,182" stroke="#ff758f" stroke-width="3" fill="none"/>
+
+      <circle cx="110" cy="152" r="21" fill="#f7cbb2"/>
+      <circle cx="99" cy="157" r="4.5" fill="#ff758f" opacity="0.55"/>
+      <circle cx="121" cy="157" r="4.5" fill="#ff758f" opacity="0.55"/>
+      <path d="M99,149 Q103,145 107,149" stroke="#3d1624" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+      <path d="M113,149 Q117,145 121,149" stroke="#3d1624" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+      <path d="M104,160 Q110,166 116,160" stroke="#c9184a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+      <g fill="#d95724">
+        <circle cx="92" cy="136" r="11"/><circle cx="105" cy="130" r="11"/>
+        <circle cx="118" cy="131" r="11"/><circle cx="129" cy="138" r="11"/>
+        <circle cx="89" cy="151" r="10"/><circle cx="131" cy="151" r="10"/>
+      </g>
+
+      <path d="M90,192 Q78,195 78,182" stroke="#f7cbb2" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M130,192 Q142,195 142,182" stroke="#f7cbb2" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+      <rect x="64" y="235" width="92" height="11" rx="5" fill="#7f4f24"/>
+
+      <path d="M96,246 L90,295" stroke="#f7cbb2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M124,246 L130,295" stroke="#f7cbb2" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="89" cy="298" rx="8" ry="5" fill="#c9184a"/>
+      <ellipse cx="131" cy="298" rx="8" ry="5" fill="#c9184a"/>
+    </svg>
+    <div class="swing-badge">✨ Toque aqui!</div>
+  </div>
+
+  <!-- CANVAS DE PARTÍCULAS -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- CORTINA DE TRANSIÇÃO -->
+  <div id="tab-transition-curtain">
+    <div class="curtain-heart" id="curtain-emoji">💖</div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="app-container">
+
+    <!-- CABEÇALHO & PLAYER DE MÚSICA DIRETO NA PÁGINA -->
+    <header class="top-bar">
+      <div class="brand-title">
+        <div class="brand-avatar" id="header-avatar">M</div>
+        <div>
+          <h1>O Mundo Encantado da Marília</h1>
+          <span>Cinema Romântico • Anos 80 & 90 • Flores & K-Pop</span>
+        </div>
+      </div>
+
+      <div class="music-pill" id="music-pill">
+        <div class="music-header-row">
+          <div class="music-song-info">
+            <button class="btn-play-main" id="btn-master-play" title="Tocar / Pausar música completa">▶</button>
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="music-text-stack">
+              <span class="music-song-title" id="music-label">💖 I Wanna Be Yours — Arctic Monkeys</span>
+              <span class="music-sub-status" id="music-status">Toque no Play para ouvir completa aqui</span>
+            </div>
+          </div>
+
+          <div class="music-controls-mini">
+            <button class="btn-mini-pill" id="btn-toggle-video" title="Mostrar ou recolher vídeo">👁 Vídeo</button>
+            <button class="btn-mini-pill" id="btn-toggle-yt-link" title="Colar link de outra música">🔗 Link</button>
+            <label class="btn-mini-pill" title="Carregar MP3 do aparelho">
+              📂 MP3
+              <input type="file" id="mp3-picker" accept="audio/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- Campo para colar link de qualquer música do YouTube -->
+        <div class="yt-link-drawer" id="yt-link-drawer">
+          <input
+            type="url"
+            class="yt-link-input"
+            id="yt-url-input"
+            placeholder="Cole o link do YouTube da música desejada..."
+          />
+          <button class="yt-link-apply" id="yt-url-apply">Tocar</button>
+        </div>
+
+        <!-- Player YouTube Oficial em tamanho compatível para tocar sem redirecionar -->
+        <div class="yt-player-collapse" id="yt-player-wrapper">
+          <div id="yt-player-box"></div>
+        </div>
+
+        <audio id="custom-audio" loop></audio>
+      </div>
+    </header>
+
+    <!-- ABAS RESPONSIVAS -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="inicio" data-emoji="🌸">🌸 Marília</button>
+      <button class="tab-btn" data-tab="locadora" data-emoji="📼">📼 Filmes 80/90</button>
+      <button class="tab-btn" data-tab="cinema" data-emoji="🎬">🎬 Cenas</button>
+      <button class="tab-btn" data-tab="kpop" data-emoji="💜">💜 K-Pop</button>
+    </nav>
+
+    <!-- ==================== ABA 1: MARÍLIA & GALERIA ==================== -->
+    <section class="tab-panel active" id="tab-inicio">
+      <div class="glass-card">
+        <div class="hero-grid">
+          <div>
+            <div class="love-tag">🌹 Protagonista de Final Feliz</div>
+            <h2 class="hero-title">Com cachos de fogo e alma de <em>cinema romântico</em>.</h2>
+            <p class="hero-desc">
+              Um cantinho feito especialmente para a <strong>Marília</strong> — onde cada história termina com um sorriso apaixonado, flores ao vento, nostalgia boa dos anos 80 e 90 e a energia vibrante do K-Pop.
+            </p>
+
+            <div class="love-envelope" id="love-letter">
+              <div class="envelope-header">
+                <span>💌 Toque para abrir o bilhete secreto</span>
+                <span id="envelope-icon">▼</span>
+              </div>
+              <div class="envelope-body">
+                "Assim como nos melhores filmes dos anos 90 e nos clipes mais doces de K-Pop, você ilumina qualquer cena com seus cachos ruivos e seu sorriso. Que a sua vida seja sempre cheia de flores, música boa e finais felizes!" ✨💖
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <label class="btn-action" style="cursor:pointer;">
+                📸 Adicionar Fotos da Marília
+                <input type="file" id="photo-upload" accept="image/*" multiple hidden />
+              </label>
+              <button class="btn-action" id="btn-heart-storm" style="background:linear-gradient(135deg,#9d4edd,#ff0a78);">
+                💖 Chuva de Amor & Flores
+              </button>
+            </div>
+          </div>
+
+          <!-- Mural Polaroid -->
+          <div>
+            <div class="polaroid-stage" id="polaroid-stage">
+              <div class="polaroid" data-slot="0">
+                <span class="sticker-badge">🌸</span>
+                <div class="polaroid-frame" id="frame-0">
+                  <svg viewBox="0 0 120 150" width="100%" height="100%">
+                    <rect width="120" height="150" fill="#ffe5ec"/>
+                    <g fill="#c8551f">
+                      <circle cx="42" cy="52" r="16"/><circle cx="78" cy="52" r="16"/>
+                      <circle cx="38" cy="70" r="16"/><circle cx="82" cy="70" r="16"/>
+                      <circle cx="60" cy="40" r="18"/>
+                    </g>
+                    <circle cx="60" cy="64" r="19" fill="#f5c6aa"/>
+                    <circle cx="52" cy="61" r="2.2" fill="#3d1624"/><circle cx="68" cy="61" r="2.2" fill="#3d1624"/>
+                    <path d="M54,70 Q60,76 66,70" stroke="#c9184a" stroke-width="2.2" fill="none"/>
+                    <path d="M35,140 Q60,92 85,140 Z" fill="#fff"/>
+                  </svg>
+                </div>
+                <div class="polaroid-caption">Cachos #1</div>
+              </div>
+
+              <div class="polaroid" data-slot="1">
+                <span class="sticker-badge">💖</span>
+                <div class="polaroid-frame" id="frame-1">
+                  <svg viewBox="0 0 120 150" width="100%" height="100%">
+                    <rect width="120" height="150" fill="#ffd6e0"/>
+                    <g fill="#b84315">
+                      <circle cx="40" cy="54" r="17"/><circle cx="80" cy="54" r="17"/>
+                      <circle cx="36" cy="74" r="17"/><circle cx="84" cy="74" r="17"/>
+                      <circle cx="60" cy="40" r="19"/>
+                    </g>
+                    <circle cx="60" cy="65" r="19" fill="#f5c6aa"/>
+                    <circle cx="52" cy="62" r="2.2" fill="#3d1624"/><circle cx="68" cy="62" r="2.2" fill="#3d1624"/>
+                    <path d="M55,71 Q60,77 65,71" stroke="#9e1946" stroke-width="2.5" fill="none"/>
+                    <path d="M34,140 Q60,94 86,140 Z" fill="#a8dadc"/>
+                  </svg>
+                </div>
+                <div class="polaroid-caption">Sorriso #2</div>
+              </div>
+
+              <div class="polaroid" data-slot="2">
+                <span class="sticker-badge">💜</span>
+                <div class="polaroid-frame" id="frame-2">
+                  <svg viewBox="0 0 120 150" width="100%" height="100%">
+                    <rect width="120" height="150" fill="#f3d5ff"/>
+                    <g fill="#d95724">
+                      <circle cx="42" cy="52" r="16"/><circle cx="78" cy="52" r="16"/>
+                      <circle cx="38" cy="72" r="16"/><circle cx="82" cy="72" r="16"/>
+                      <circle cx="60" cy="40" r="18"/>
+                    </g>
+                    <circle cx="60" cy="64" r="19" fill="#f5c6aa"/>
+                    <circle cx="52" cy="61" r="2.2" fill="#3d1624"/><circle cx="68" cy="61" r="2.2" fill="#3d1624"/>
+                    <ellipse cx="60" cy="71" rx="4" ry="3" fill="#e63946"/>
+                    <path d="M35,140 Q60,92 85,140 Z" fill="#e0aaff"/>
+                  </svg>
+                </div>
+                <div class="polaroid-caption">Vibe 90s #3</div>
+              </div>
+            </div>
+            <p style="text-align:center; font-size:0.75rem; color:var(--text-muted); margin-top:10px;">
+              💡 Toque nas fotos para mudar os adesivos ou carregue as 3 fotos dela!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: LOCADORA ANOS 80 & 90 ==================== -->
+    <section class="tab-panel" id="tab-locadora">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <h2>📼 Locadora VIP da Marília (Anos 80 & 90)</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Toque em qualquer fita VHS para celebrar o final feliz!</p>
+          </div>
+          <button class="btn-action" id="btn-add-movie">+ Adicionar Filme</button>
+        </div>
+
+        <div class="vhs-grid" id="vhs-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: SALA DE PROJEÇÃO & CENAS ==================== -->
+    <section class="tab-panel" id="tab-cinema">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <h2>🎬 Sala de Projeção — Cortes Apaixonados</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Bata a claquete para trocar a cena romântica na tela.</p>
+          </div>
+          <button class="btn-action" id="btn-clapper">🎬 Bater Claquete</button>
+        </div>
+
+        <div class="cinema-screen">
+          <div class="cinema-hud">
+            <span id="hud-cam">CAM A • 35MM • ROMANCE</span>
+            <span id="hud-time">01:24:18:09</span>
+          </div>
+          <div class="cinema-viewport" id="cinema-viewport" style="background: linear-gradient(135deg, #590d22, #ff4d6d);">
+            <div id="cinema-art" style="text-align:center; color:#fff; padding:10px;">
+              <div style="font-size:clamp(3rem, 10vw, 4.2rem); margin-bottom:6px;">🌧️💋</div>
+              <h3 style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.4rem, 5vw, 1.9rem);">O Beijo Inesperado na Chuva</h3>
+            </div>
+            <div class="cinema-subtitle" id="cinema-subtitle">
+              "Mesmo sob tempestade, cada passo me trazia de volta para você."
+            </div>
+            <div class="clapper-flash" id="clapper-flash"></div>
+          </div>
+        </div>
+
+        <div class="scene-pills" id="scene-pills"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: UNIVERSO K-POP ==================== -->
+    <section class="tab-panel" id="tab-kpop">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <h2>💜 Cantinho K-Pop & Finger Hearts</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Toque no Lightstick da Marília para mudar a cor do show!</p>
+          </div>
+          <button class="btn-action" id="btn-finger-heart" style="background:linear-gradient(135deg,#9d4edd,#ff0a78);">
+            🫰 Finger Heart
+          </button>
+        </div>
+
+        <div class="kpop-stage">
+          <div class="lightstick-box">
+            <div class="lightstick-orb" id="lightstick-orb" title="Toque para pulsar o Lightstick!">💖</div>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; margin-bottom:6px;">Marília Official Lightstick</h3>
+            <p id="lightstick-status" style="font-size:0.84rem; color:#e0aaff; margin-bottom:14px;">
+              Modo: Rose Quartz & Serenity ✨
+            </p>
+            <button class="btn-action" id="btn-fanchant" style="background:#fff; color:#3c096c;">
+              🎤 Ativar Fanchant!
+            </button>
+          </div>
+
+          <div class="photocard-grid">
+            <div class="k-photocard" onclick="burstHearts(window.innerWidth/2, window.innerHeight/2, 18)">
+              <div style="font-size:2.2rem; margin-bottom:6px;">🫰✨</div>
+              <h4 style="color:#5a189a; margin-bottom:4px;">Saranghae (사랑해)</h4>
+              <p style="font-size:0.8rem; color:#6c587c;">Aquele refrão doce que faz o coração bater no ritmo de 124 BPM.</p>
+            </div>
+            <div class="k-photocard" onclick="burstHearts(window.innerWidth/2, window.innerHeight/2, 18)">
+              <div style="font-size:2.2rem; margin-bottom:6px;">🌸🎧</div>
+              <h4 style="color:#5a189a; margin-bottom:4px;">Cherry Blossom Stage</h4>
+              <p style="font-size:0.8rem; color:#6c587c;">Pétalas cor-de-rosa caindo no palco enquanto toca a música favorita dela.</p>
+            </div>
+            <div class="k-photocard" onclick="burstHearts(window.innerWidth/2, window.innerHeight/2, 18)">
+              <div style="font-size:2.2rem; margin-bottom:6px;">💌🎀</div>
+              <h4 style="color:#5a189a; margin-bottom:4px;">Photocard Especial</h4>
+              <p style="font-size:0.8rem; color:#6c587c;">Item raro: sorriso ruivo cacheado + final feliz garantido.</p>
+            </div>
+            <div class="k-photocard" onclick="burstHearts(window.innerWidth/2, window.innerHeight/2, 18)">
+              <div style="font-size:2.2rem; margin-bottom:6px;">🪩🌟</div>
+              <h4 style="color:#5a189a; margin-bottom:4px;">Encore Apaixonado</h4>
+              <p style="font-size:0.8rem; color:#6c587c;">Quando a plateia acende as luzes e canta junto sob as estrelas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- BARRA FLUTUANTE RESPONSIVA -->
+  <div class="floating-dock">
+    <button class="dock-btn" id="open-roulette">🎡 Roleta</button>
+    <button class="dock-btn" id="open-quiz">💘 Quiz</button>
+    <button class="dock-btn" id="dock-popcorn">🍿 Pipoca</button>
+  </div>
+
+  <!-- MODAL INTERATIVO -->
+  <div class="modal-backdrop" id="interactive-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="close-modal">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= 1. PARTÍCULAS & TOQUE ================= */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const floatingItems = [];
+    const symbols = ['💖', '🌸', '🌺', '💕', '🌷', '✨', '🫰'];
+
+    class Particle {
+      constructor(x, y, burst = false, customSymbol = null) {
+        this.x = x ?? Math.random() * width;
+        this.y = y ?? (burst ? y : height + 20);
+        this.symbol = customSymbol || symbols[Math.floor(Math.random() * symbols.length)];
+        this.size = burst ? (15 + Math.random() * 12) : (13 + Math.random() * 10);
+        this.vx = burst ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 1.0;
+        this.vy = burst ? (-3 - Math.random() * 6.5) : (-0.7 - Math.random() * 1.1);
+        this.gravity = burst ? 0.18 : 0;
+        this.alpha = 1;
+        this.life = burst ? 70 : 560;
+        this.wobble = Math.random() * Math.PI * 2;
+      }
+      update() {
+        this.wobble += 0.04;
+        this.x += this.vx + (this.gravity === 0 ? Math.sin(this.wobble) * 0.45 : 0);
+        this.y += this.vy;
+        this.vy += this.gravity;
+        this.life--;
+        if (this.gravity > 0) this.alpha = Math.max(0, this.life / 70);
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.font = `${this.size}px serif`;
+        ctx.fillText(this.symbol, this.x, this.y);
+        ctx.restore();
+      }
+    }
+
+    const initialCount = width < 600 ? 14 : 22;
+    for (let i = 0; i < initialCount; i++) {
+      floatingItems.push(new Particle(Math.random() * width, Math.random() * height, false));
+    }
+
+    function burstHearts(x, y, count = 18, symbol = null) {
+      const safeX = Math.max(24, Math.min(width - 24, x));
+      const safeY = Math.max(24, Math.min(height - 24, y));
+      for (let i = 0; i < count; i++) {
+        floatingItems.push(new Particle(safeX, safeY, true, symbol));
+      }
+    }
+
+    let lastTrail = 0;
+    window.addEventListener('pointermove', (e) => {
+      const now = Date.now();
+      if (now - lastTrail > 95) {
+        lastTrail = now;
+        floatingItems.push(new Particle(e.clientX, e.clientY, true, Math.random() > 0.5 ? '✨' : '💗'));
+      }
+    }, { passive: true });
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      const maxAmbient = width < 600 ? 18 : 28;
+      if (floatingItems.length < maxAmbient && Math.random() < 0.08) {
+        floatingItems.push(new Particle());
+      }
+      for (let i = floatingItems.length - 1; i >= 0; i--) {
+        const p = floatingItems[i];
+        p.update();
+        p.draw();
+        if (p.life <= 0 || p.y < -40 || p.y > height + 60) {
+          floatingItems.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* ================= 2. API OFICIAL YOUTUBE + MP3 (TOCA COMPLETA NA PÁGINA) ================= */
+    let audioCtx = null;
+    function playTone(freq, duration, type = 'sine', vol = 0.08) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playChime() {
+      playTone(784, 0.14, 'sine', 0.06);
+      setTimeout(() => playTone(1046.5, 0.22, 'sine', 0.06), 70);
+    }
+
+    // ID oficial da Arctic Monkeys - I Wanna Be Yours liberado para reprodução externa
+    let currentVideoId = 'nyuo9-OjNNg';
+    let ytPlayer = null;
+    let ytReady = false;
+    let mode = 'youtube'; // 'youtube' ou 'mp3'
+
+    const musicPill = document.getElementById('music-pill');
+    const masterPlayBtn = document.getElementById('btn-master-play');
+    const musicLabel = document.getElementById('music-label');
+    const musicStatus = document.getElementById('music-status');
+    const ytWrapper = document.getElementById('yt-player-wrapper');
+    const ytDrawer = document.getElementById('yt-link-drawer');
+    const ytInput = document.getElementById('yt-url-input');
+    const audioEl = document.getElementById('custom-audio');
+
+    function setPlayingUI(isPlaying, statusText) {
+      if (isPlaying) {
+        musicPill.classList.add('playing');
+        masterPlayBtn.textContent = '⏸';
+        musicStatus.textContent = statusText || 'Tocando música completa... 💖';
+      } else {
+        musicPill.classList.remove('playing');
+        masterPlayBtn.textContent = '▶';
+        musicStatus.textContent = statusText || 'Pausado • Toque para continuar';
+      }
+    }
+
+    // Carrega a IFrame API oficial do YouTube
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('yt-player-box', {
+        videoId: currentVideoId,
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          loop: 1,
+          playlist: currentVideoId
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+          },
+          onStateChange: (event) => {
+            if (mode !== 'youtube') return;
+            if (event.data === YT.PlayerState.PLAYING) {
+              const title = ytPlayer.getVideoData()?.title;
+              if (title) musicLabel.textContent = '💖 ' + title;
+              setPlayingUI(true, 'Tocando música completa no site 🎶');
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              setPlayingUI(false, 'Música pausada');
+            } else if (event.data === YT.PlayerState.ENDED) {
+              ytPlayer.playVideo();
+            }
+          }
+        }
+      });
+    };
+
+    masterPlayBtn.addEventListener('click', () => {
+      if (mode === 'mp3') {
+        if (audioEl.paused) {
+          audioEl.play();
+          setPlayingUI(true, 'Tocando MP3 completo 🎶');
+        } else {
+          audioEl.pause();
+          setPlayingUI(false, 'MP3 pausado');
+        }
+        return;
+      }
+
+      if (ytReady && ytPlayer) {
+        const state = ytPlayer.getPlayerState();
+        if (state === YT.PlayerState.PLAYING) {
+          ytPlayer.pauseVideo();
+        } else {
+          ytPlayer.playVideo();
+          burstHearts(window.innerWidth / 2, 90, 18, '🎶');
+        }
+      }
+    });
+
+    document.getElementById('btn-toggle-video').addEventListener('click', () => {
+      ytWrapper.classList.toggle('hidden-video');
+    });
+
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.trim().match(regExp);
+      return match ? match[1] : null;
+    }
+
+    document.getElementById('btn-toggle-yt-link').addEventListener('click', () => {
+      ytDrawer.classList.toggle('open');
+      if (ytDrawer.classList.contains('open')) ytInput.focus();
+    });
+
+    function loadCustomYouTube() {
+      const videoId = extractYouTubeId(ytInput.value);
+      if (!videoId) {
+        alert('Cole um link válido do YouTube (ex: https://youtu.be/... ou https://www.youtube.com/watch?v=...)');
+        return;
+      }
+      audioEl.pause();
+      mode = 'youtube';
+      currentVideoId = videoId;
+      ytWrapper.classList.remove('hidden-video');
+      if (ytReady && ytPlayer) {
+        ytPlayer.loadVideoById({ videoId: videoId });
+        ytPlayer.playVideo();
+      }
+      ytDrawer.classList.remove('open');
+      ytInput.value = '';
+      playChime();
+      burstHearts(window.innerWidth / 2, 80, 22, '🎶');
+    }
+
+    document.getElementById('yt-url-apply').addEventListener('click', loadCustomYouTube);
+    ytInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loadCustomYouTube();
+    });
+
+    // MP3 local opcional
+    document.getElementById('mp3-picker').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (ytReady && ytPlayer) ytPlayer.pauseVideo();
+      mode = 'mp3';
+      ytWrapper.classList.add('hidden-video');
+      audioEl.src = URL.createObjectURL(file);
+      audioEl.play();
+      musicLabel.textContent = '💖 ' + file.name.replace(/\.[^/.]+$/, '');
+      setPlayingUI(true, 'Tocando arquivo MP3 completo 🎶');
+      burstHearts(window.innerWidth / 2, 80, 20, '🎶');
+    });
+
+    /* ================= 3. TRANSIÇÕES ENTRE ABAS ================= */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const curtain = document.getElementById('tab-transition-curtain');
+    const curtainEmoji = document.getElementById('curtain-emoji');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) return;
+        const targetId = 'tab-' + btn.dataset.tab;
+        curtainEmoji.textContent = btn.dataset.emoji || '💖';
+        curtain.classList.add('active');
+        playChime();
+        burstHearts(window.innerWidth / 2, window.innerHeight / 2, 20, btn.dataset.emoji);
+
+        setTimeout(() => {
+          tabButtons.forEach(b => b.classList.remove('active'));
+          tabPanels.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(targetId).classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 180);
+
+        setTimeout(() => {
+          curtain.classList.remove('active');
+        }, 400);
+      });
+    });
+
+    /* ================= 4. BALANÇO, CARTA & POLAROIDS ================= */
+    const swingGirl = document.getElementById('swing-girl');
+    swingGirl.addEventListener('click', (e) => {
+      swingGirl.classList.remove('boost');
+      void swingGirl.offsetWidth;
+      swingGirl.classList.add('boost');
+      playChime();
+      burstHearts(e.clientX || width - 60, e.clientY || height - 140, 22, '🌸');
+    });
+
+    const loveLetter = document.getElementById('love-letter');
+    loveLetter.addEventListener('click', () => {
+      loveLetter.classList.toggle('open');
+      document.getElementById('envelope-icon').textContent = loveLetter.classList.contains('open') ? '▲' : '▼';
+      playChime();
+      if (loveLetter.classList.contains('open')) {
+        burstHearts(window.innerWidth * 0.5, window.innerHeight * 0.45, 16, '💌');
+      }
+    });
+
+    document.getElementById('btn-heart-storm').addEventListener('click', () => {
+      playChime();
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          burstHearts(Math.random() * width, height * 0.6, 16);
+        }, i * 140);
+      }
+    });
+
+    const stickerPool = ['🌸', '💖', '💜', '🍿', '🎀', '🫰', '🌺', '✨'];
+    document.querySelectorAll('.polaroid').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const badge = card.querySelector('.sticker-badge');
+        const next = stickerPool[(stickerPool.indexOf(badge.textContent) + 1) % stickerPool.length];
+        badge.textContent = next;
+        playChime();
+        burstHearts(e.clientX || width / 2, e.clientY || height / 2, 10, next);
+      });
+    });
+
+    function applyPhoto(slot, dataUrl) {
+      const frame = document.getElementById('frame-' + slot);
+      if (frame) {
+        frame.innerHTML = `<img src="${dataUrl}" alt="Foto da Marília ${slot + 1}" />`;
+      }
+      if (slot === 0) {
+        document.getElementById('header-avatar').innerHTML = `<img src="${dataUrl}" alt="Marília" />`;
+      }
+    }
+
+    for (let i = 0; i < 3; i++) {
+      const saved = localStorage.getItem('marilia_photo_' + i);
+      if (saved) applyPhoto(i, saved);
+    }
+
+    document.getElementById('photo-upload').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files).slice(0, 3);
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const url = ev.target.result;
+          applyPhoto(idx, url);
+          try { localStorage.setItem('marilia_photo_' + idx, url); } catch (_) {}
+        };
+        reader.readAsDataURL(file);
+      });
+      playChime();
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 24, '📸');
+    });
+
+    /* ================= 5. LOCADORA VHS ================= */
+    const defaultMovies = [
+      { year: '1999 • CLÁSSICO', title: '10 Coisas Que Eu Odeio Em Você', desc: 'Poema emocionado na sala de aula e serenata na arquibancada.', ending: 'Final Feliz: Uma guitarra nova e o beijo mais sincero.' },
+      { year: '1990 • ROMANCE', title: 'Uma Linda Mulher', desc: 'Um conto de fadas moderno cheio de estilo, risadas e encanto.', ending: 'Final Feliz: Resgate romântico na escada de incêndio com flores.' },
+      { year: '1987 • DANÇA', title: 'Dirty Dancing: Ritmo Quente', desc: 'Verão inesquecível, trilha sonora icônica e paixão pela dança.', ending: 'Final Feliz: O salto clássico no salão ao som de Time of My Life.' },
+      { year: '1999 • LONDRES', title: 'Um Lugar Chamado Notting Hill', desc: 'Uma livraria charmosinha e um amor improvável entre dois mundos.', ending: 'Final Feliz: Banco do parque florido juntos para sempre.' }
+    ];
+
+    let movies = JSON.parse(localStorage.getItem('marilia_vhs')) || defaultMovies;
+
+    function renderMovies() {
+      const grid = document.getElementById('vhs-grid');
+      grid.innerHTML = movies.map((m, i) => `
+        <div class="vhs-card" onclick="rewindVhs(${i}, event)">
+          <div class="vhs-stripe"></div>
+          <div class="vhs-year">${m.year}</div>
+          <h3>${m.title}</h3>
+          <p>${m.desc}</p>
+          <div class="vhs-ending">💖 ${m.ending}</div>
+        </div>
+      `).join('');
+    }
+
+    window.rewindVhs = function(index, event) {
+      playChime();
+      burstHearts(event.clientX || width / 2, event.clientY || height / 2, 18, '📼');
+    };
+
+    document.getElementById('btn-add-movie').addEventListener('click', () => {
+      const title = prompt('Qual filme romântico com final feliz a Marília ama?');
+      if (!title) return;
+      const ending = prompt('Qual a melhor parte do final feliz desse filme?') || 'Um abraço apertado e final feliz!';
+      movies.unshift({
+        year: 'FAVORITO DA MARÍLIA',
+        title,
+        desc: 'Escolhido especialmente para a coleção VIP de romances dela.',
+        ending: 'Final Feliz: ' + ending
+      });
+      localStorage.setItem('marilia_vhs', JSON.stringify(movies));
+      renderMovies();
+      playChime();
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 22, '🎬');
+    });
+
+    renderMovies();
+
+    /* ================= 6. SALA DE PROJEÇÃO ================= */
+    const scenes = [
+      {
+        name: 'Cena 01 • Chuva',
+        emoji: '🌧️💋',
+        title: 'O Beijo Inesperado na Chuva',
+        sub: '"Mesmo sob tempestade, cada passo me trazia de volta para você."',
+        bg: 'linear-gradient(135deg, #590d22, #ff4d6d)'
+      },
+      {
+        name: 'Cena 02 • Livraria',
+        emoji: '📚🌸',
+        title: 'Esbarrão entre Livros & Flores',
+        sub: '"Desculpa... acho que acabei de encontrar a minha história favorita."',
+        bg: 'linear-gradient(135deg, #7f4f24, #e76f51)'
+      },
+      {
+        name: 'Cena 03 • Baile 80s',
+        emoji: '🪩💃',
+        title: 'Dança Lenta no Baile de Formatura',
+        sub: '"Quando essa música toca, o resto do mundo inteiro desaparece."',
+        bg: 'linear-gradient(135deg, #3c096c, #ff0a78)'
+      },
+      {
+        name: 'Cena 04 • Aeroporto',
+        emoji: '✈️💖',
+        title: 'Corrida antes do Embarque',
+        sub: '"Eu não ia deixar esse avião decolar sem dizer que eu te amo!"',
+        bg: 'linear-gradient(135deg, #800f2f, #f4a261)'
+      }
+    ];
+
+    let currentScene = 0;
+
+    function renderScenePills() {
+      const container = document.getElementById('scene-pills');
+      container.innerHTML = scenes.map((s, idx) => `
+        <button class="scene-pill ${idx === currentScene ? 'active' : ''}" onclick="switchScene(${idx})">
+          <div style="font-size:0.74rem; font-weight:800; color:var(--rose-deep);">${s.name}</div>
+          <div style="font-weight:700; font-size:0.86rem; margin-top:2px;">${s.title}</div>
+        </button>
+      `).join('');
+    }
+
+    window.switchScene = function(idx) {
+      currentScene = idx;
+      const flash = document.getElementById('clapper-flash');
+      flash.classList.add('bang');
+      playTone(180, 0.08, 'square', 0.14);
+      setTimeout(() => playTone(920, 0.12, 'triangle', 0.08), 50);
+
+      setTimeout(() => {
+        const s = scenes[idx];
+        const vp = document.getElementById('cinema-viewport');
+        vp.style.background = s.bg;
+        document.getElementById('cinema-art').innerHTML = `
+          <div style="font-size:clamp(3rem, 10vw, 4.2rem); margin-bottom:6px;">${s.emoji}</div>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.4rem, 5vw, 1.9rem);">${s.title}</h3>
+        `;
+        document.getElementById('cinema-subtitle').textContent = s.sub;
+        document.getElementById('hud-cam').textContent = `CAM ${idx + 1} • 35MM • TAKE PERFEITO`;
+        flash.classList.remove('bang');
+        renderScenePills();
+        burstHearts(window.innerWidth / 2, window.innerHeight / 2, 16, '💖');
+      }, 150);
+    };
+
+    document.getElementById('btn-clapper').addEventListener('click', () => {
+      switchScene((currentScene + 1) % scenes.length);
+    });
+
+    renderScenePills();
+
+    /* ================= 7. UNIVERSO K-POP ================= */
+    const lightstickThemes = [
+      { name: 'Rose Quartz & Serenity ✨', bg: 'radial-gradient(circle, #fff 10%, #ff0a78 65%, #9d4edd 100%)', shadow: '0 0 32px #ff0a78, 0 0 64px #9d4edd', emoji: '💖' },
+      { name: 'Borahae Purple 💜', bg: 'radial-gradient(circle, #fff 10%, #9d4edd 65%, #3c096c 100%)', shadow: '0 0 32px #c77dff, 0 0 64px #7b2cbf', emoji: '💜' },
+      { name: 'Cherry Blossom Pink 🌸', bg: 'radial-gradient(circle, #fff 10%, #ff758f 65%, #c9184a 100%)', shadow: '0 0 32px #ff8fa3, 0 0 64px #ff4d6d', emoji: '🌸' },
+      { name: 'Golden Starlight 🌟', bg: 'radial-gradient(circle, #fff 10%, #ffd166 65%, #f77f00 100%)', shadow: '0 0 32px #ffd166, 0 0 64px #f77f00', emoji: '🫰' }
+    ];
+    let lsIdx = 0;
+
+    document.getElementById('lightstick-orb').addEventListener('click', (e) => {
+      lsIdx = (lsIdx + 1) % lightstickThemes.length;
+      const t = lightstickThemes[lsIdx];
+      const orb = document.getElementById('lightstick-orb');
+      orb.style.background = t.bg;
+      orb.style.boxShadow = t.shadow;
+      orb.textContent = t.emoji;
+      document.getElementById('lightstick-status').textContent = 'Modo: ' + t.name;
+      playChime();
+      burstHearts(e.clientX || width / 2, e.clientY || height / 2, 22, t.emoji);
+    });
+
+    document.getElementById('btn-finger-heart').addEventListener('click', () => {
+      playChime();
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 26, '🫰');
+    });
+
+    document.getElementById('btn-fanchant').addEventListener('click', () => {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => setTimeout(() => playTone(n, 0.18, 'triangle', 0.08), i * 110));
+      burstHearts(window.innerWidth / 2, window.innerHeight * 0.5, 28, '💜');
+      document.getElementById('lightstick-status').textContent = '🎤 "MA-RÍ-LIA! SARANGHAE! FINAL FELIZ!"';
+    });
+
+    /* ================= 8. DOCK FLUTUANTE ================= */
+    const modal = document.getElementById('interactive-modal');
+    const modalContent = document.getElementById('modal-content');
+
+    document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('open-roulette').addEventListener('click', () => {
+      const ideas = [
+        '🍿 Maratona de comédias românticas dos anos 90 com pipoca doce e cobertor!',
+        '🌸 Piquenique no fim de tarde rodeado de flores e trilha sonora K-Pop!',
+        '💃 Noite de dança retrô anos 80 na sala com luzes coloridas e karaokê!',
+        '🍦 Passeio de mãos dadas ao pôr do sol seguido de sorvete e filme com final feliz!'
+      ];
+      const chosen = ideas[Math.floor(Math.random() * ideas.length)];
+      modalContent.innerHTML = `
+        <div style="font-size:2.8rem; margin-bottom:8px;">🎡💖</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--rose-deep); margin-bottom:10px;">
+          Cena Sorteada para a Marília!
+        </h3>
+        <p style="font-size:1rem; font-weight:600; color:var(--text-main); background:#ffe5ec; padding:14px; border-radius:16px; margin-bottom:16px;">
+          ${chosen}
+        </p>
+        <button class="btn-action" style="width:100%;" onclick="document.getElementById('open-roulette').click()">🔄 Girar Novamente</button>
+      `;
+      modal.classList.add('open');
+      playChime();
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 22, '🎡');
+    });
+
+    document.getElementById('open-quiz').addEventListener('click', () => {
+      modalContent.innerHTML = `
+        <div style="font-size:2.8rem; margin-bottom:8px;">💘🎬</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--rose-deep); margin-bottom:8px;">
+          Qual o Final Feliz Ideal da Marília?
+        </h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Toque em uma opção abaixo:</p>
+        <div style="display:grid; gap:10px;">
+          <button class="btn-action" style="width:100%;" onclick="finishQuiz('Beijo na chuva com trilha sonora dos anos 80! 🌧️💋')">🌧️ Beijo romântico na chuva</button>
+          <button class="btn-action" style="width:100%; background:linear-gradient(135deg,#9d4edd,#ff0a78);" onclick="finishQuiz('Show de K-Pop com chuva de pétalas e finger hearts! 💜🌸')">💜 Show de K-Pop sob pétalas</button>
+          <button class="btn-action" style="width:100%;" onclick="finishQuiz('Dança apaixonada ao pôr do sol em um jardim florido! 🌺💃')">🌺 Dança no jardim florido</button>
+        </div>
+      `;
+      modal.classList.add('open');
+    });
+
+    window.finishQuiz = function(result) {
+      modalContent.innerHTML = `
+        <div style="font-size:3.2rem; margin-bottom:8px;">🏆💖</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.75rem; color:var(--rose-deep); margin-bottom:8px;">
+          100% Match Romântico!
+        </h3>
+        <p style="font-size:0.98rem; font-weight:700; color:var(--text-main); margin-bottom:16px;">${result}</p>
+        <button class="btn-action" style="width:100%;" onclick="document.getElementById('interactive-modal').classList.remove('open')">✨ Perfeito!</button>
+      `;
+      playChime();
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 28, '💖');
+    };
+
+    document.getElementById('dock-popcorn').addEventListener('click', (e) => {
+      playTone(320, 0.08, 'triangle', 0.12);
+      setTimeout(() => playTone(520, 0.09, 'sine', 0.1), 60);
+      burstHearts(e.clientX || width / 2, (e.clientY || height - 50) - 20, 22, '🍿');
+    });
+  </script>
+</body>
+</html>
