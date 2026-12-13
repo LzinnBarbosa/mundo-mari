@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Para Marília — Cinema, Flores & K-Pop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,21 +218,20 @@
       padding: 14px 14px calc(92px + var(--safe-bottom));
     }
 
-    /* Barra Superior Responsiva */
+    /* Barra Superior Compacta e Sem Espaço Sobra */
     .top-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.88);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid rgba(255, 143, 163, 0.55);
       border-radius: 22px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       box-shadow: var(--shadow-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand-title {
@@ -239,7 +239,8 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
-      flex: 1 1 240px;
+      flex: none;
+      width: 100%;
     }
 
     .brand-avatar {
@@ -276,24 +277,23 @@
       margin-top: 2px;
     }
 
-    /* ================= PLAYER DE MÚSICA INTEGRADO (TOCA DIRETO NA PÁGINA) ================= */
+    /* ================= PLAYER DE MÚSICA INTEGRADO ================= */
     .music-pill {
       display: flex;
       flex-direction: column;
       gap: 8px;
       background: linear-gradient(135deg, #fff0f3, #ffe5ec);
       border: 1.5px solid #ffb3c1;
-      padding: 10px 14px;
-      border-radius: 20px;
-      box-shadow: 0 6px 18px rgba(255, 77, 109, 0.16);
-      flex: 1 1 340px;
-      max-width: 440px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(255, 77, 109, 0.14);
+      flex: none;
+      width: 100%;
     }
 
     .music-header-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
       width: 100%;
     }
@@ -303,7 +303,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
-      flex: 1;
+      width: 100%;
     }
 
     .btn-play-main {
@@ -332,7 +332,7 @@
 
     .music-song-title {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--rose-deep);
       white-space: nowrap;
@@ -342,31 +342,39 @@
 
     .music-sub-status {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .music-controls-mini {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
     }
 
     .btn-mini-pill {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 700;
       background: #fff;
       color: var(--rose-deep);
       border: 1px solid #ff8fa3;
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       transition: all 0.2s ease;
     }
-    .btn-mini-pill:hover {
+    .btn-mini-pill:hover, .btn-mini-pill:active {
       background: var(--rose-mid);
       color: #fff;
     }
@@ -404,7 +412,7 @@
       white-space: nowrap;
     }
 
-    /* Área do Vídeo YouTube com altura compatível para tocar sem redirecionar */
+    /* Área do Vídeo YouTube sem espaço sobrando quando oculto */
     .yt-player-collapse {
       width: 100%;
       border-radius: 14px;
@@ -412,16 +420,35 @@
       background: #14060d;
       position: relative;
       height: 185px;
-      transition: height 0.3s ease;
+      transition: height 0.25s ease;
     }
     .yt-player-collapse.hidden-video {
-      height: 0;
+      display: none !important;
+      height: 0 !important;
     }
     #yt-player-box, #yt-player-box iframe {
       width: 100%;
       height: 185px;
       border: none;
       display: block;
+    }
+
+    @media (min-width: 861px) {
+      .top-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        margin-bottom: 16px;
+      }
+      .brand-title {
+        flex: 1 1 auto;
+        width: auto;
+      }
+      .music-pill {
+        flex: 0 1 440px;
+        width: auto;
+      }
     }
 
     .eq-bars {
@@ -455,12 +482,12 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tab-btn {
       border: 1.5px solid rgba(255, 143, 163, 0.65);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: var(--text-main);
@@ -1001,15 +1028,6 @@
     }
 
     @media (max-width: 600px) {
-      .top-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .music-pill {
-        width: 100%;
-        max-width: 100%;
-      }
-
       .nav-tabs {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1544,11 +1562,10 @@
       setTimeout(() => playTone(1046.5, 0.22, 'sine', 0.06), 70);
     }
 
-    // ID oficial da Arctic Monkeys - I Wanna Be Yours liberado para reprodução externa
     let currentVideoId = 'nyuo9-OjNNg';
     let ytPlayer = null;
     let ytReady = false;
-    let mode = 'youtube'; // 'youtube' ou 'mp3'
+    let mode = 'youtube';
 
     const musicPill = document.getElementById('music-pill');
     const masterPlayBtn = document.getElementById('btn-master-play');
@@ -1571,7 +1588,6 @@
       }
     }
 
-    // Carrega a IFrame API oficial do YouTube
     const tag = document.createElement('script');
     tag.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(tag);
@@ -1584,7 +1600,8 @@
           rel: 0,
           modestbranding: 1,
           loop: 1,
-          playlist: currentVideoId
+          playlist: currentVideoId,
+          origin: window.location.origin
         },
         events: {
           onReady: () => {
@@ -1669,7 +1686,6 @@
       if (e.key === 'Enter') loadCustomYouTube();
     });
 
-    // MP3 local opcional
     document.getElementById('mp3-picker').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
