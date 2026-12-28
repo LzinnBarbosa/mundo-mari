@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Episódio Especial: Protagonista 🎬</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #311240 0%, #0d0714 55%, #040206 100%);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Fundo animado com ícones E miniaturas da Action Figure */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -80px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.45));
+    }
+
+    .floating-emoji {
+      font-size: 1.5rem;
+    }
+
+    .floating-figure {
+      width: 58px;
+      height: auto;
+      border-radius: 12px;
+      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(-6deg); opacity: 0; }
+      12%  { opacity: 0.72; }
+      85%  { opacity: 0.72; }
+      100% { transform: translateY(-118vh) rotate(12deg); opacity: 0; }
+    }
+
+    /* Topo estilo streaming */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #fdf2f8;
+      background: rgba(15, 10, 22, 0.65);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f43f5e;
+      box-shadow: 0 0 8px #f43f5e;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+
+    /* Cards do Minijogo */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: slideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stage.hidden { display: none; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 28px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+    }
+
+    .card {
+      width: 100%;
+      background: rgba(18, 11, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 26px 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .figure-preview {
+      width: 78px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(244, 114, 182, 0.7);
+      box-shadow: 0 0 22px rgba(236, 72, 153, 0.45);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    .icon-hero {
+      font-size: 2.7rem;
+      line-height: 1;
+      animation: pulse 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.5));
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.07); }
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #f472b6;
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 1.38rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    p {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .options {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.38);
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+      background: rgba(236, 72, 153, 0.3);
+    }
+
+    /* Toast de feedback rápido */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(236, 72, 153, 0.92);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Tela Final */
+    #finalStage {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 12px;
+      background: radial-gradient(circle at center, #261032 0%, #07030b 75%);
+    }
+
+    #finalStage.show { display: flex; }
+
+    .frame-box {
+      position: relative;
+      width: min(92vw, 390px);
+      height: min(64dvh, 520px);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(244, 114, 182, 0.55);
+      box-shadow: 0 0 42px rgba(236, 72, 153, 0.38);
+      background: #0d0714;
+    }
+
+    #canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #mensagemFinal {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fce7f3;
+      text-align: center;
+      max-width: 340px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    #mensagemFinal.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .final-actions {
+      display: flex;
+      gap: 10px;
+      width: min(92vw, 390px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+
+    .final-actions.visivel {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .final-actions .btn {
+      padding: 11px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Confetes / Corações */
+    .confetti {
+      position: fixed;
+      top: -20px;
+      font-size: 1.25rem;
+      z-index: 20;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="live-pill"><span class="live-dot"></span> Sessão Especial</div>
+  </div>
+
+  <!-- Fundo com ícones e miniaturas da Action Figure -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div id="toast"></div>
+
+  <!-- ETAPA 1 -->
+  <section class="stage" id="step1">
+    <div class="progress-bar">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="card">
+      <img src="Gemini_Generated_Image_f083dcc60f834cf7.jpeg" alt="Action Figure" class="figure-preview" />
+      <span class="badge">Abertura</span>
+      <h1>Pronta para uma sessão especial?</h1>
+      <p>Preparei um minijogo sobre a pessoa que tem o melhor gosto para filmes e séries... Vamos nessa?</p>
+      <button class="btn" onclick="goToStep(2)">Dar o play ▶</button>
+    </div>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section class="stage hidden" id="step2">
+    <div class="progress-bar">
+      <div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="card">
+      <div class="icon-hero">🍿</div>
+      <span class="badge">Etapa 1 de 4</span>
+      <h1>Qual o roteiro perfeito para o fim de semana?</h1>
+      <div class="options">
+        <button class="btn-ghost" onclick="answer(3, 'Anotado: romance garantido! 💖')">💖 Um filme de romance inesquecível</button>
+        <button class="btn-ghost" onclick="answer(3, 'Maratona liberada! 📺')">📺 Maratonar aquela série favorita</button>
+        <button class="btn-ghost" onclick="answer(3, 'A melhor combinação possível! ✨')">✨ Cineminha, pipoca e zero pressa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPA 3 -->
+  <section class="stage hidden" id="step3">
+    <div class="progress-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="card">
+      <div class="icon-hero">🥤</div>
+      <span class="badge">Etapa 2 de 4</span>
+      <h1>O que é indispensável na maratona?</h1>
+      <div class="options">
+        <button class="btn-ghost" onclick="answer(4, 'Pipoca quentinha é lei! 🍿')">🍿 Pipoca quente e docinhos</button>
+        <button class="btn-ghost" onclick="answer(4, 'Conforto nota 1000! 🛋️')">🛋️ Cobertor e boas risadas</button>
+        <button class="btn-ghost" onclick="answer(4, 'Melhor companhia do mundo! ⭐')">⭐ Estar com quem a gente adora</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPA 4 -->
+  <section class="stage hidden" id="step4">
+    <div class="progress-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div>
+    </div>
+    <div class="card">
+      <div class="icon-hero">🎞️</div>
+      <span class="badge">Etapa 3 de 4</span>
+      <h1>Se a sua vida fosse um filme, qual seria o gênero?</h1>
+      <div class="options">
+        <button class="btn-ghost" onclick="answer(5, 'Digna de Oscar! 🏆')">✨ Uma comédia romântica apaixonante</button>
+        <button class="btn-ghost" onclick="answer(5, 'Roteiro épico! 🚀')">🚀 Uma aventura cheia de momentos incríveis</button>
+        <button class="btn-ghost" onclick="answer(5, 'Protagonista absoluta! 🎭')">🎭 Um clássico onde você brilha</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPA 5 -->
+  <section class="stage hidden" id="step5">
+    <div class="progress-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+    </div>
+    <div class="card">
+      <div class="icon-hero">💝</div>
+      <span class="badge">Grande Final</span>
+      <h1>E quem é a verdadeira estrela desse filme?</h1>
+      <p>Prepare a pipoca: toque abaixo para revelar a protagonista pixel por pixel!</p>
+      <button class="btn" onclick="revelar('foto')">Revelar Protagonista ✨</button>
+    </div>
+  </section>
+
+  <!-- TELA FINAL -->
+  <section id="finalStage">
+    <div class="frame-box">
+      <canvas id="canvas"></canvas>
+    </div>
+    <p id="mensagemFinal">✨ Nem o melhor filme romântico supera a sua presença! Edição Especial de Colecionador 🎬💖</p>
+    <div class="final-actions" id="finalActions">
+      <button class="btn" onclick="revelar('foto')">Ver Foto Real 📸</button>
+      <button class="btn btn-secondary" onclick="revelar('figure')">Ver Action Figure 🎁</button>
+    </div>
+  </section>
+
+  <script>
+    const ACTION_FIGURE_SRC = 'Gemini_Generated_Image_f083dcc60f834cf7.jpeg';
+    const FOTO_CANDIDATOS = ['foto.png'];
+
+    const PIXEL_SIZE = 5;
+    const PIXELS_PER_FRAME = 95;
+
+    // Cria fundo animado com ícones E miniaturas da Action Figure
+    const bg = document.getElementById('floatingBg');
+    const emojis = ['🎬', '🍿', '💖', '✨', '🎞️', '⭐', '🎟️', '💝'];
+
+    for (let i = 0; i < 16; i++) {
+      const span = document.createElement('span');
+      span.className = 'floating-item floating-emoji';
+      span.textContent = emojis[i % emojis.length];
+      span.style.left = (Math.random() * 92) + '%';
+      span.style.animationDuration = (8 + Math.random() * 8) + 's';
+      span.style.animationDelay = (Math.random() * 7) + 's';
+      bg.appendChild(span);
+    }
+
+    for (let i = 0; i < 5; i++) {
+      const imgEl = document.createElement('img');
+      imgEl.src = ACTION_FIGURE_SRC;
+      imgEl.className = 'floating-item floating-figure';
+      imgEl.style.left = (8 + i * 20 + Math.random() * 4) + '%';
+      imgEl.style.animationDuration = (11 + Math.random() * 6) + 's';
+      imgEl.style.animationDelay = (i * 2.2) + 's';
+      bg.appendChild(imgEl);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1700);
+    }
+
+    function goToStep(stepNumber) {
+      document.querySelectorAll('.stage').forEach(el => el.classList.add('hidden'));
+      document.getElementById('step' + stepNumber).classList.remove('hidden');
+    }
+
+    function answer(nextStep, feedback) {
+      showToast(feedback);
+      setTimeout(() => goToStep(nextStep), 450);
+    }
+
+    function dispararConfetes() {
+      const items = ['💖', '✨', '🍿', '⭐', '🎬'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti';
+        el.textContent = items[i % items.length];
+        el.style.left = Math.random() * 96 + 'vw';
+        el.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+        el.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+      }
+    }
+
+    function carregarImagem(lista, indice, ok, erro) {
+      if (indice >= lista.length) { erro(); return; }
+      const img = new Image();
+      img.onload = () => ok(img);
+      img.onerror = () => carregarImagem(lista, indice + 1, ok, erro);
+      img.src = lista[indice];
+    }
+
+    let animId = null;
+
+    function revelar(modo) {
+      if (animId) cancelAnimationFrame(animId);
+      document.querySelectorAll('.stage').forEach(el => el.classList.add('hidden'));
+      document.getElementById('finalStage').classList.add('show');
+      document.getElementById('mensagemFinal').classList.remove('visivel');
+      document.getElementById('finalActions').classList.remove('visivel');
+
+      const lista = modo === 'figure' ? [ACTION_FIGURE_SRC] : FOTO_CANDIDATOS;
+
+      carregarImagem(
+        lista,
+        0,
+        (img) => {
+          const canvas = document.getElementById('canvas');
+          const ctx = canvas.getContext('2d');
+          const box = document.querySelector('.frame-box');
+
+          const cw = box.clientWidth;
+          const ch = box.clientHeight;
+          canvas.width = cw;
+          canvas.height = ch;
+
+          // Preenche 100% da moldura sem deixar barras pretas
+          const imgRatio = img.width / img.height;
+          const boxRatio = cw / ch;
+          let drawW, drawH, offsetX, offsetY;
+
+          if (imgRatio > boxRatio) {
+            drawH = ch;
+            drawW = ch * imgRatio;
+            offsetX = (cw - drawW) / 2;
+            offsetY = 0;
+          } else {
+            drawW = cw;
+            drawH = cw / imgRatio;
+            offsetX = 0;
+            offsetY = (ch - drawH) / 2;
+          }
+
+          const off = document.createElement('canvas');
+          off.width = cw;
+          off.height = ch;
+          const offCtx = off.getContext('2d');
+          offCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+          const data = offCtx.getImageData(0, 0, cw, ch).data;
+          const blocks = [];
+
+          for (let y = 0; y < ch; y += PIXEL_SIZE) {
+            for (let x = 0; x < cw; x += PIXEL_SIZE) {
+              const idx = (y * cw + x) * 4;
+              blocks.push({
+                x, y,
+                color: `rgb(${data[idx]},${data[idx + 1]},${data[idx + 2]})`
+              });
+            }
+          }
+
+          for (let i = blocks.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+          }
+
+          ctx.fillStyle = '#0d0714';
+          ctx.fillRect(0, 0, cw, ch);
+
+          let index = 0;
+          function desenhar() {
+            for (let i = 0; i < PIXELS_PER_FRAME && index < blocks.length; i++, index++) {
+              const b = blocks[index];
+              ctx.fillStyle = b.color;
+              ctx.fillRect(b.x, b.y, PIXEL_SIZE, PIXEL_SIZE);
+            }
+            if (index < blocks.length) {
+              animId = requestAnimationFrame(desenhar);
+            } else {
+              ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+              document.getElementById('mensagemFinal').classList.add('visivel');
+              document.getElementById('finalActions').classList.add('visivel');
+              dispararConfetes();
+            }
+          }
+          desenhar();
+        },
+        () => alert('Verifique se a foto e a imagem da Action Figure estão na mesma pasta do index.html.')
+      );
+    }
+  </script>
+</body>
+</html>
